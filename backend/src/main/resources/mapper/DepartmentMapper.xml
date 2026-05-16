@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.DepartmentMapper">
+
+    <resultMap id="DepartmentResultMap" type="com.example.demo.entity.Department">
+        <id property="id" column="d_id"/>
+        <result property="name" column="d_name"/>
+        <collection property="employees" ofType="com.example.demo.entity.Employee">
+            <id property="id" column="e_id"/>
+            <result property="empNumber" column="e_emp_number"/>
+            <result property="name" column="e_name"/>
+            <result property="departmentId" column="e_department_id"/>
+        </collection>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO departments(name) VALUES(#{name})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM departments WHERE id = #{id}
+    </delete>
+
+    <update id="update">
+        UPDATE departments SET name = #{name} WHERE id = #{id}
+    </update>
+
+    <select id="findById" resultMap="DepartmentResultMap">
+        SELECT 
+            d.id as d_id, d.name as d_name,
+            e.id as e_id, e.emp_number as e_emp_number, 
+            e.name as e_name, e.department_id as e_department_id
+        FROM departments d
+        LEFT JOIN employees e ON d.id = e.department_id
+        WHERE d.id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="DepartmentResultMap">
+        SELECT 
+            d.id as d_id, d.name as d_name,
+            e.id as e_id, e.emp_number as e_emp_number, 
+            e.name as e_name, e.department_id as e_department_id
+        FROM departments d
+        LEFT JOIN employees e ON d.id = e.department_id
+    </select>
+
+</mapper>
